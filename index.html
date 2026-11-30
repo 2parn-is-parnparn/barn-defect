@@ -240,19 +240,21 @@ $("idel").onclick=async()=>{const b=$("idel");
  catch(err){setI("ลบไม่สำเร็จ: "+(err&&err.message||err))}
  drawInbox()};
 function reset(){editId=null;pics=[];["loc","desc","note"].forEach(i=>$(i).value="");$("ft").textContent="เพิ่มรายการแจ้งซ่อม";$("cancel").style.display="none";drawPics()}
-$("cancel").onclick=reset;
+$("cancel").onclick=()=>{const id=editId;reset();if(id)toItem(id)};
 $("save").onclick=async()=>{
  if(!sb){setMsg("ยังไม่ได้เชื่อมต่อฐานข้อมูล");return}
  const loc=$("loc").value.trim(),desc=$("desc").value.trim();
  if(!loc||!desc){setMsg("กรุณากรอกชื่อเรื่องและคำอธิบายปัญหา");return}
  const o={loc,descr:desc,note:$("note").value.trim(),pics:pics.map(p=>({id:p.id,w:p.w,h:p.h,r:(p.r||[]).map(q=>({x:q.x,y:q.y,w:q.w,h:q.h}))}))};
  const usedIn=inbox.filter(x=>pics.some(p=>p.id===x.pic.id));
+const wasEdit=editId;
  $("save").disabled=true;
- try{if(editId)await upd("defects",editId,o);else await ins("defects",{...o,date:today(),ts:Date.now()});reset();let left=inbox.length-usedIn.length;try{for(const x of usedIn)await del("inbox",x.id)}catch(e){}await loadAll();setMsg("บันทึกแล้ว"+(left>0?" · เหลือรูปในคลัง "+left+" รูป กด \"label ทีละรูป\" เพื่อทำรายการต่อ":""))}
+ try{if(editId)await upd("defects",editId,o);else await ins("defects",{...o,date:today(),ts:Date.now()});reset();let left=inbox.length-usedIn.length;try{for(const x of usedIn)await del("inbox",x.id)}catch(e){}await loadAll();if(wasEdit)toItem(wasEdit);setMsg("บันทึกแล้ว"+(left>0?" · เหลือรูปในคลัง "+left+" รูป กด \"label ทีละรูป\" เพื่อทำรายการต่อ":""))}
  catch(err){setMsg("บันทึกไม่สำเร็จ: "+(err&&err.message||err))}
  setBusy()};
 
-function startEdit(x,n){editId=x.id;pics=[...x.pics];$("loc").value=x.loc||"";$("desc").value=x.desc||"";$("note").value=x.note||"";$("ft").textContent="แก้ไขรายการ #"+n;$("cancel").style.display="";drawPics();window.scrollTo(0,0)}
+function startEdit(x,n){editId=x.id;pics=[...x.pics];$("loc").value=x.loc||"";$("desc").value=x.desc||"";$("note").value=x.note||"";$("ft").textContent="แก้ไขรายการ #"+n;$("cancel").style.display="";drawPics();$("formcard").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{try{$("loc").focus({preventScroll:true})}catch(e){}},500)}
+function toItem(id){const el=document.querySelector('.it[data-id="'+id+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
 let pvItem=null,pvN=0;
 function openPv(x,n){pvItem=x;pvN=n;
  $("pvb").innerHTML=`<div class="row" style="margin:0"><h3 style="margin:0;font-size:1.15rem;font-weight:700">#${n} ${esc(x.loc||"")}</h3><span class="sp"></span><span class="meta">บันทึกเมื่อ ${fmt(x.date)}</span></div>
@@ -273,7 +275,7 @@ function render(){
  $("cnt").textContent=items.length;
  const L=$("list");L.innerHTML="";
  if(!items.length){L.innerHTML='<div class="msg">ยังไม่มีรายการ</div>';return}
- items.forEach((x,ix)=>{const n=ix+1,d=document.createElement("div");d.className="it";
+ items.forEach((x,ix)=>{const n=ix+1,d=document.createElement("div");d.className="it";d.dataset.id=x.id;
   d.innerHTML=`<div class="row" style="margin:0"><h3>#${n} ${esc(x.loc||"")}</h3><span class="sp"></span><span class="meta">บันทึกเมื่อ ${fmt(x.date)}</span></div>
   <div style="margin-top:6px;white-space:pre-wrap">${esc(x.desc||"")}</div>
   ${x.note?`<div class="meta" style="white-space:pre-wrap">หมายเหตุ: ${esc(x.note)}</div>`:""}
