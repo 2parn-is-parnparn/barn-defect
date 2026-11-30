@@ -3,45 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#d9cdf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14142b" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
 <title>ติดตามการแจ้งซ่อม Defect</title>
 <style>
-:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--tx:#1d2430;--mu:#667085;--bd:#dde1e8;--pr:#2457d6;--prt:#fff;--in:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14171c;--card:#1d222a;--tx:#e8ebf0;--mu:#9aa3b2;--bd:#323a46;--pr:#6b97ff;--prt:#0b1020;--in:#14171c}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#14171c;--card:#1d222a;--tx:#e8ebf0;--mu:#9aa3b2;--bd:#323a46;--pr:#6b97ff;--prt:#0b1020;--in:#14171c}
+:root{color-scheme:light;--bg:#d9cdf6;--h:#1c1b33;--sub:#4d4780;--tx:#1c1b33;--mu:#5b5780;--bd:rgba(28,27,51,.22);--in:#fff;--pr:#1c1b33;--prt:#fff;--yl:#f6ec9c;--card:#efe9fd;--ink:#1c1b33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14142b;--h:#f6ec9c;--sub:#cfc8ee;--tx:#f4f1ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14142b;--h:#f6ec9c;--sub:#cfc8ee;--tx:#f4f1ff}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*:before,*:after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;font-size:16px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"DM Sans","Prompt","Sarabun","Noto Sans Thai",Tahoma,sans-serif;font-size:16px;line-height:1.55}
 .w{max-width:960px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
-label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
-input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font:inherit}
+h1{font-size:1.9rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--h);margin:4px 0 6px}.sub{color:var(--sub);margin:0 0 20px}
+.card{--tx:#1c1b33;--mu:#5b5780;--bd:rgba(28,27,51,.22);--in:#fff;--pr:#1c1b33;--prt:#fff;color:var(--tx);color-scheme:light;background:var(--card);border:0;border-radius:28px;padding:20px;margin-bottom:16px}
+.c-lil{--card:#cbbcf7}.c-yel{--card:#f8efa4}.c-per{--card:#d3d9fb}
+.card b{font-weight:700}
+.c-yel button.p{background:#1c1b33;color:#f6ec9c}
+label{display:block;font-size:.85rem;font-weight:500;color:var(--mu);margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:16px;background:var(--in);color:var(--tx);font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#1c1b33;box-shadow:0 0 0 3px rgba(28,27,51,.12)}
+input[type=file]{padding:9px 12px;border-style:dashed}
 textarea{min-height:80px;resize:vertical}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:600px){.g{grid-template-columns:1fr}}
-button{font:inherit;padding:9px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
-button.p{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+button{font:inherit;font-weight:500;padding:10px 20px;border-radius:999px;border:1.5px solid #1c1b33;background:#fff;color:#1c1b33;cursor:pointer;transition:transform .08s}
+button:active:not(:disabled){transform:scale(.97)}
+button.p{background:var(--yl);color:#1c1b33;border-color:#1c1b33;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.sp{flex:1}
 .th{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.th div{position:relative}.th img{width:88px;height:88px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);display:block}
-.th b{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-size:14px}
-.it{border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:10px;background:var(--card)}
-.it h3{margin:0;font-size:1rem}.meta{color:var(--mu);font-size:.85rem}
+.th div{position:relative}.th img{width:88px;height:88px;object-fit:cover;border-radius:16px;border:1.5px solid var(--bd);display:block}
+.th b{position:absolute;top:4px;right:4px;background:#1c1b33cc;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-size:14px}
+.it{border:0;border-radius:22px;padding:16px;margin-top:12px;background:#fff;color:#1c1b33}
+.it h3{margin:0;font-size:1.05rem;font-weight:700}.meta{color:var(--mu);font-size:.85rem}
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;border:1px solid var(--bd)}
 .s0{background:#fde8e8;color:#9b1c1c}.s1{background:#fff3cd;color:#7a5200}.s2{background:#dbeafe;color:#1e3a8a}.s3{background:#d9f5e3;color:#14532d}
-.fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.fl button.on{background:var(--pr);color:var(--prt);border-color:var(--pr)}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.fl button.on{background:#1c1b33;color:#f6ec9c;border-color:#1c1b33}
 body{padding-bottom:64px}
 .msg{color:var(--mu);font-size:.85rem;margin-top:8px}
-.ib{cursor:pointer}.ib.on img{outline:3px solid var(--pr);outline-offset:-3px}.ib.inf{opacity:.4;cursor:default}
-.ib .no{position:absolute;left:3px;bottom:3px;background:#000a;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;line-height:20px}
-.ib.on .no{background:var(--pr);color:var(--prt)}
-button:disabled{opacity:.5;cursor:default}
-.tb{width:88px;height:88px;display:flex;align-items:center;justify-content:center;background:var(--in);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.ib{cursor:pointer}.ib.on img{outline:3px solid #1c1b33;outline-offset:-3px}.ib.inf{opacity:.4;cursor:default}
+.ib .no{position:absolute;left:4px;bottom:4px;background:#1c1b33cc;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;line-height:20px}
+.ib.on .no{background:#f6ec9c;color:#1c1b33;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+#logp button{background:#2b2b4f;color:#f4f1ff;border-color:#4a4a7a;padding:6px 14px;font-size:.85rem}
+.tb{width:88px;height:88px;display:flex;align-items:center;justify-content:center;background:var(--in);border:1.5px solid var(--bd);border-radius:16px;overflow:hidden}
 .pw{position:relative;max-width:100%;max-height:100%}
 .th .pw img{width:100%;height:100%;border:0;border-radius:0;object-fit:fill;display:block}
 .rc{position:absolute;border:3px solid #e11d48;box-sizing:border-box}
 .pw .rc{position:absolute;border-width:2px}
-.th i{position:absolute;top:2px;left:2px;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-size:12px;font-style:normal;z-index:2}
+.th i{position:absolute;top:4px;left:4px;background:#1c1b33cc;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-size:12px;font-style:normal;z-index:2}
 .th b{z-index:2}
 #ed{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .ew{position:relative;display:inline-block;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -56,7 +65,7 @@ button:disabled{opacity:.5;cursor:default}
 <h1>ติดตามการแจ้งซ่อม Defect</h1>
 <p class="sub">บันทึกข้อบกพร่อง รูปถ่าย และสถานะการแก้ไข เพื่อเป็นหลักฐานและส่งออกเป็นตาราง PDF</p>
 
-<div class="card">
+<div class="card c-lil">
  <div class="row" style="margin-top:0"><b>คลังรูป · อัปโหลดไว้ก่อน แล้วค่อย label (<span id="icnt">0</span>)</b><span class="sp"></span>
   <input type="file" id="ifile" accept="image/*" multiple style="display:none"><button class="p" id="iup">+ อัปโหลดรูปหลายรูป</button></div>
  <div class="msg" id="imsg" style="margin-top:4px">เลือกรูปได้ครั้งละหลายรูป รูปจะถูกเก็บไว้ในคลังจนกว่าจะนำไปใส่ในรายการแจ้งซ่อม</div>
@@ -64,7 +73,7 @@ button:disabled{opacity:.5;cursor:default}
  <div class="row"><button id="inext">label ทีละรูป (รูปถัดไป)</button><button id="iall">เลือกทั้งหมด / ล้างที่เลือก</button><span class="sp"></span><button id="idel">ลบที่เลือก</button><button class="p" id="iuse">ใส่รูปที่เลือกในฟอร์ม (0)</button></div>
 </div>
 
-<div class="card" id="formcard">
+<div class="card c-yel" id="formcard">
  <b id="ft">เพิ่มรายการแจ้งซ่อม</b>
  <label>ชื่อเรื่อง *</label><input id="loc" placeholder="เช่น ท่อน้ำรั่วใต้อ่างล้างหน้า ห้องน้ำชั้น 2">
  <label>คำอธิบายปัญหา *</label><textarea id="desc" placeholder="อธิบายอาการ/ความเสียหายที่พบ"></textarea>
@@ -75,7 +84,7 @@ button:disabled{opacity:.5;cursor:default}
  <div class="row"><button class="p" id="save">บันทึกรายการ</button><button id="cancel" style="display:none">ยกเลิกการแก้ไข</button></div>
 </div>
 
-<div class="card">
+<div class="card c-per">
  <div class="row" style="margin-top:0">
   <b>รายการทั้งหมด (<span id="cnt">0</span>)</b><span class="sp"></span>
   <button class="p" id="exp">ส่งออกเป็น PDF</button>
@@ -85,18 +94,18 @@ button:disabled{opacity:.5;cursor:default}
 </div>
 </div>
 
-<div id="ed"><div style="max-width:960px;margin:0 auto;background:var(--card);border-radius:12px;padding:12px">
+<div id="ed"><div class="card c-lil" style="max-width:960px;margin:0 auto;padding:16px">
  <div class="msg" style="margin:0 0 8px">ลากบนรูปเพื่อวาดกรอบสี่เหลี่ยมรอบจุดที่เสียหาย · วาดได้หลายกรอบ · แตะ × ที่มุมกรอบเพื่อลบ</div>
  <div style="text-align:center"><div class="ew" id="edw"><img id="edi" alt=""><div class="eo" id="edo"></div></div></div>
  <div class="row"><button id="edu">ย้อนกลับ</button><button id="edc">ล้างทั้งหมด</button><span class="sp"></span><button id="edx">ยกเลิก</button><button class="p" id="edok">เสร็จสิ้น</button></div>
 </div></div>
 
-<div id="logp" style="position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--card);border-top:1px solid var(--bd);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))">
+<div id="logp" style="position:fixed;left:0;right:0;bottom:0;z-index:200;background:#1c1b33;color:#f4f1ff;border-top:1px solid #3a3a63;border-radius:20px 20px 0 0;padding:8px 14px calc(6px + env(safe-area-inset-bottom,0px))">
  <div class="row" style="margin:0"><b style="font-size:13px">Log</b><span class="sp"></span><button id="lgcp">คัดลอก</button><button id="lgcl">ล้าง</button><button id="lgtg">ขยาย</button></div>
- <pre id="logbox" style="display:none;margin:6px 0 0;height:130px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:11px;line-height:1.4;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px"></pre>
+ <pre id="logbox" style="display:none;margin:6px 0 0;height:130px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:11px;line-height:1.4;background:#12122a;color:#e9e5ff;border:1px solid #3a3a63;border-radius:12px;padding:8px"></pre>
 </div>
 <div id="lg" style="display:none;position:fixed;inset:0;z-index:100;background:var(--bg);align-items:center;justify-content:center;padding:16px">
- <div class="card" style="max-width:360px;width:100%"><b>ติดตามการแจ้งซ่อม Defect</b>
+ <div class="card c-lil" style="max-width:360px;width:100%"><b>ติดตามการแจ้งซ่อม Defect</b>
   <label>รหัสผ่านของทีม</label><input id="lgp" type="password" autocomplete="current-password">
   <div class="row"><button class="p" id="lgb">เข้าใช้งาน</button></div><div class="msg" id="lge"></div></div></div>
 
