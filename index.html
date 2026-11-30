@@ -33,12 +33,11 @@ button.p{background:var(--yl);color:#1c1b33;border-color:#1c1b33;font-weight:700
 .th{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .th div{position:relative}.th img{width:88px;height:88px;object-fit:cover;border-radius:16px;border:1.5px solid var(--bd);display:block}
 .th b{position:absolute;top:4px;right:4px;background:#1c1b33cc;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-size:14px}
-.it{border:0;border-radius:22px;padding:16px;margin-top:12px;background:#fff;color:#1c1b33}
+.it{border:0;border-top:1.5px solid rgba(28,27,51,.2);border-radius:0;padding:16px 0 4px;margin-top:14px;background:transparent;color:#1c1b33}
 .it h3{margin:0;font-size:1.05rem;font-weight:700}.meta{color:var(--mu);font-size:.85rem}
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;border:1px solid var(--bd)}
 .s0{background:#fde8e8;color:#9b1c1c}.s1{background:#fff3cd;color:#7a5200}.s2{background:#dbeafe;color:#1e3a8a}.s3{background:#d9f5e3;color:#14532d}
 .fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.fl button.on{background:#1c1b33;color:#f6ec9c;border-color:#1c1b33}
-body{padding-bottom:64px}
 .msg{color:var(--mu);font-size:.85rem;margin-top:8px}
 .ib{cursor:pointer}.ib.on img{outline:3px solid #1c1b33;outline-offset:-3px}.ib.inf{opacity:.4;cursor:default}
 .ib .no{position:absolute;left:4px;bottom:4px;background:#1c1b33cc;color:#fff;border-radius:99px;padding:0 8px;font-size:12px;line-height:20px}
@@ -52,7 +51,9 @@ button:disabled{opacity:.45;cursor:default}
 .pw .rc{position:absolute;border-width:2px}
 .th i{position:absolute;top:4px;left:4px;background:#1c1b33cc;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-size:12px;font-style:normal;z-index:2}
 .th b{z-index:2}
-#ed{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#ed,#pv{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.78);overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.pb{position:relative;margin:0 auto 12px;border-radius:16px;overflow:hidden;background:#fff}
+.pb img{display:block;width:100%;height:100%}
 .ew{position:relative;display:inline-block;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
 .ew img{display:block}
 .ew .eo{position:absolute;left:0;top:0;right:0;bottom:0;cursor:crosshair;touch-action:none}
@@ -100,11 +101,16 @@ button:disabled{opacity:.45;cursor:default}
  <div class="row"><button id="edu">ย้อนกลับ</button><button id="edc">ล้างทั้งหมด</button><span class="sp"></span><button id="edx">ยกเลิก</button><button class="p" id="edok">เสร็จสิ้น</button></div>
 </div></div>
 
-<div id="logp" style="position:fixed;left:0;right:0;bottom:0;z-index:200;background:#1c1b33;color:#f4f1ff;border-top:1px solid #3a3a63;border-radius:20px 20px 0 0;padding:8px 14px calc(6px + env(safe-area-inset-bottom,0px))">
+<div id="pv"><div class="card c-per" style="max-width:760px;margin:0 auto;padding:18px;display:flex;flex-direction:column;max-height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))">
+ <div id="pvb" style="overflow-y:auto;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch"></div>
+ <div class="row" style="flex:none"><button id="pvx">ปิด</button><span class="sp"></span><button class="p" id="pve">แก้ไขรายการนี้</button></div>
+</div></div>
+
+<div id="logp" style="width:calc(100% - 32px);max-width:928px;margin:0 auto 20px;background:#1c1b33;color:#f4f1ff;border-radius:20px;padding:8px 14px">
  <div class="row" style="margin:0"><b style="font-size:13px">Log</b><span class="sp"></span><button id="lgcp">คัดลอก</button><button id="lgcl">ล้าง</button><button id="lgtg">ขยาย</button></div>
  <pre id="logbox" style="display:none;margin:6px 0 0;height:130px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:11px;line-height:1.4;background:#12122a;color:#e9e5ff;border:1px solid #3a3a63;border-radius:12px;padding:8px"></pre>
 </div>
-<div id="lg" style="display:none;position:fixed;inset:0;z-index:100;background:var(--bg);align-items:center;justify-content:center;padding:16px">
+<div id="lg" style="display:none;position:fixed;inset:0;z-index:100;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:16px">
  <div class="card c-lil" style="max-width:360px;width:100%"><b>ติดตามการแจ้งซ่อม Defect</b>
   <label>รหัสผ่านของทีม</label><input id="lgp" type="password" autocomplete="current-password">
   <div class="row"><button class="p" id="lgb">เข้าใช้งาน</button></div><div class="msg" id="lge"></div></div></div>
@@ -129,7 +135,7 @@ window.addEventListener("error",e=>log("JS error: "+e.message+" ("+String(e.file
 window.addEventListener("unhandledrejection",e=>log("Promise error: "+(e.reason&&(e.reason.message||e.reason))));
 {const ce=console.error.bind(console);console.error=(...a)=>{try{log("console.error: "+a.map(x=>x&&x.message||String(x)).join(" "))}catch(_){}ce(...a)}}
 document.getElementById("lgcl").onclick=()=>{document.getElementById("logbox").textContent="";nErr=0;tgl()};
-document.getElementById("lgtg").onclick=()=>{const b=document.getElementById("logbox"),h=b.style.display==="none";b.style.display=h?"":"none";document.body.style.paddingBottom=h?"230px":"64px";tgl();if(h)b.scrollTop=b.scrollHeight};
+document.getElementById("lgtg").onclick=()=>{const b=document.getElementById("logbox"),h=b.style.display==="none";b.style.display=h?"":"none";tgl();if(h)b.scrollTop=b.scrollHeight};
 document.getElementById("lgcp").onclick=async()=>{const t=document.getElementById("logbox").textContent;try{await navigator.clipboard.writeText(t);log("คัดลอก log แล้ว")}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("logbox"));const g=getSelection();g.removeAllRanges();g.addRange(r);log("เลือกข้อความ log แล้ว กดคัดลอกเอง")}};
 log("หน้าเว็บโหลดแล้ว");
 let items=[],pics=[],editId=null,sb=null,busy=0,inbox=[],sel=new Set(),iTot=0,iDone=0,sig="";
@@ -246,6 +252,23 @@ $("save").onclick=async()=>{
  catch(err){setMsg("บันทึกไม่สำเร็จ: "+(err&&err.message||err))}
  setBusy()};
 
+function startEdit(x,n){editId=x.id;pics=[...x.pics];$("loc").value=x.loc||"";$("desc").value=x.desc||"";$("note").value=x.note||"";$("ft").textContent="แก้ไขรายการ #"+n;$("cancel").style.display="";drawPics();window.scrollTo(0,0)}
+let pvItem=null,pvN=0;
+function openPv(x,n){pvItem=x;pvN=n;
+ $("pvb").innerHTML=`<div class="row" style="margin:0"><h3 style="margin:0;font-size:1.15rem;font-weight:700">#${n} ${esc(x.loc||"")}</h3><span class="sp"></span><span class="meta">บันทึกเมื่อ ${fmt(x.date)}</span></div>
+ <div style="margin-top:10px;white-space:pre-wrap">${esc(x.desc||"")}</div>
+ ${x.note?`<div class="meta" style="margin-top:8px;white-space:pre-wrap">หมายเหตุ: ${esc(x.note)}</div>`:""}
+ <div id="pvp" style="margin-top:14px"></div>`;
+ const P=$("pvp");if(!x.pics.length)P.innerHTML='<div class="msg" style="margin:0">ไม่มีรูปภาพ</div>';
+ x.pics.forEach(p=>{const a=(p.w||1)/(p.h||1),d=document.createElement("div");d.className="pb";d.style.cssText="aspect-ratio:"+a+";width:min(100%,calc(72vh*"+a+"))";
+  const im=document.createElement("img");im.src=src(p);d.append(im);
+  (p.r||[]).forEach(r=>{const q=document.createElement("div");q.className="rc";q.style.cssText="left:"+r.x*100+"%;top:"+r.y*100+"%;width:"+r.w*100+"%;height:"+r.h*100+"%";d.append(q)});P.append(d)});
+ $("pv").style.display="block";document.body.style.overflow="hidden";$("pv").scrollTop=0;$("pvb").scrollTop=0}
+function closePv(){$("pv").style.display="none";if($("ed").style.display!=="block")document.body.style.overflow="";pvItem=null}
+$("pvx").onclick=closePv;
+$("pve").onclick=()=>{const x=pvItem,n=pvN;closePv();if(x)startEdit(x,n)};
+$("pv").addEventListener("click",e=>{if(e.target===$("pv"))closePv()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("pv").style.display==="block")closePv()});
 function render(){
  $("cnt").textContent=items.length;
  const L=$("list");L.innerHTML="";
@@ -255,22 +278,23 @@ function render(){
   <div style="margin-top:6px;white-space:pre-wrap">${esc(x.desc||"")}</div>
   ${x.note?`<div class="meta" style="white-space:pre-wrap">หมายเหตุ: ${esc(x.note)}</div>`:""}
   <div class="th"></div>
-  <div class="row"><button class="ed">แก้ไข</button><button class="dl">ลบ</button></div>`;
-  x.pics.forEach(p=>{const t=document.createElement("div");t.className="tb";t.append(pw(p));d.querySelector(".th").append(t)});
-  d.querySelector(".ed").onclick=()=>{editId=x.id;pics=[...x.pics];$("loc").value=x.loc||"";$("desc").value=x.desc||"";$("note").value=x.note||"";$("ft").textContent="แก้ไขรายการ #"+n;$("cancel").style.display="";drawPics();window.scrollTo(0,0)};
+  <div class="row"><button class="vw">ดู</button><button class="ed">แก้ไข</button><button class="dl">ลบ</button></div>`;
+  x.pics.forEach(p=>{const t=document.createElement("div");t.className="tb";t.style.cursor="pointer";t.onclick=()=>openPv(x,n);t.append(pw(p));d.querySelector(".th").append(t)});
+  const h3=d.querySelector("h3");h3.style.cursor="pointer";h3.onclick=()=>openPv(x,n);d.querySelector(".vw").onclick=()=>openPv(x,n);
+  d.querySelector(".ed").onclick=()=>startEdit(x,n);
   const dl=d.querySelector(".dl");
   dl.onclick=async()=>{if(dl.dataset.s!=="1"){dl.dataset.s="1";dl.textContent="กดอีกครั้งเพื่อยืนยันลบ";setTimeout(()=>{dl.dataset.s="";dl.textContent="ลบ"},4000);return}
    try{await del("defects",x.id);rmFiles(x.pics.map(p=>p.id));await loadAll()}catch(err){setMsg("ลบไม่สำเร็จ: "+(err&&err.message||err))}};
   L.append(d)})}
 
-function showLogin(){$("lg").style.display="flex";setTimeout(()=>$("lgp").focus(),50)}
+function showLogin(){$("lg").style.display="flex";$("lg").append($("logp"));setTimeout(()=>$("lgp").focus(),50)}
 $("lgp").addEventListener("keydown",e=>{if(e.key==="Enter")$("lgb").click()});
 $("lgb").onclick=async()=>{if(!sb)return;$("lgb").disabled=true;$("lge").textContent="";
  const {error}=await sb.auth.signInWithPassword({email:CFG.EMAIL,password:$("lgp").value});
  $("lgb").disabled=false;
  if(error){log("ERR login: "+fe(error));$("lge").textContent="รหัสผ่านไม่ถูกต้อง หรือเชื่อมต่อไม่ได้ ("+(error.message||"")+")";return}
  log("login สำเร็จ");
- $("lg").style.display="none";$("lgp").value="";start()};
+ $("lg").style.display="none";document.body.append($("logp"));$("lgp").value="";start()};
 async function start(){
  setBusy();drawInbox();setMsg("กำลังโหลดข้อมูล...");await loadAll();
  try{sb.channel("rt").on("postgres_changes",{event:"*",schema:"public",table:"defects"},()=>loadAll()).on("postgres_changes",{event:"*",schema:"public",table:"inbox"},()=>loadAll()).subscribe((st,er)=>log("realtime: "+st+(er?" "+fe(er):"")))}catch(e){log("ERR realtime: "+fe(e))}
