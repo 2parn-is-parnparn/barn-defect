@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Defect">
 <meta name="theme-color" content="#d6e4ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1020" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
@@ -11,10 +15,10 @@
 :root{color-scheme:light;--bg:#eef3fb;--bg2:#cfe0ff;--h:#0f1b3d;--sub:#5b6b8c;--tx:#0f1b3d;--mu:#6b7a99;--bd:#e1e8f5;--in:#f4f7fc;--card:#fff;--pr:#3b82f6;--prt:#fff;--btn:#0f1b3d;--btnt:#fff;--chip:#eaf1ff;--sh:0 8px 28px rgba(40,80,160,.10);--hero1:#cfe0ff;--hero2:#a7c4ff;--hero3:#e6eeff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1020;--bg2:#17275a;--h:#eef3ff;--sub:#9fb0d4;--tx:#e8eefc;--mu:#93a4c8;--bd:#25324f;--in:#0e1730;--card:#131c33;--pr:#5b9bff;--btn:#4f8dff;--chip:#1b2a4d;--sh:0 8px 28px rgba(0,0,0,.35);--hero1:#27407a;--hero2:#1d3166;--hero3:#16264d}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0a1020;--bg2:#17275a;--h:#eef3ff;--sub:#9fb0d4;--tx:#e8eefc;--mu:#93a4c8;--bd:#25324f;--in:#0e1730;--card:#131c33;--pr:#5b9bff;--btn:#4f8dff;--chip:#1b2a4d;--sh:0 8px 28px rgba(0,0,0,.35);--hero1:#27407a;--hero2:#1d3166;--hero3:#16264d}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{box-sizing:border-box;-webkit-text-size-adjust:100%}
 *,*:before,*:after{box-sizing:inherit}
 body{margin:0;background:var(--bg) linear-gradient(180deg,var(--bg2),var(--bg) 420px) no-repeat;color:var(--tx);font-family:"Inter","Noto Sans Thai","Sarabun",Tahoma,sans-serif;font-size:16px;line-height:1.55}
-.w{max-width:960px;margin:0 auto;padding:16px}
+.w{max-width:560px;margin:0 auto;padding:4px 16px 130px}
 h1{font-size:1.4rem;line-height:1.3;font-weight:700;color:var(--h);margin:4px 0 4px}.sub{color:var(--sub);font-size:.9rem;margin:0 0 14px}
 .card{background:var(--card);color:var(--tx);border:0;border-radius:28px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
 .card b{font-weight:700}
@@ -24,7 +28,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--pr);box-shadow:0 0 0 
 input[type=file]{padding:9px 12px;border-style:dashed}
 textarea{min-height:80px;resize:vertical}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:600px){.g{grid-template-columns:1fr}}
-button{font:inherit;font-weight:600;padding:10px 18px;border-radius:16px;border:0;background:var(--chip);color:var(--pr);cursor:pointer;transition:transform .08s}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit;font-weight:600;padding:10px 18px;border-radius:16px;border:0;background:var(--chip);color:var(--pr);cursor:pointer;transition:transform .08s}
 button:active:not(:disabled){transform:scale(.97)}
 button.p{background:var(--btn);color:var(--btnt);border-radius:18px}
 #save{flex:1 1 100%;padding:15px 20px;font-size:1.02rem;border-radius:20px}
@@ -87,13 +91,59 @@ button:disabled{opacity:.45;cursor:default}
 @keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.05,.96)}70%{transform:translateY(0) scale(.97,1.03)}100%{transform:none}}
 @keyframes tw{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.1);opacity:1}}
 @media (prefers-reduced-motion:reduce){#mas .bob,#mas .eyes,.spk,.bub,#mas.hop{animation:none!important}}
+
+.bar{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bi{max-width:560px;margin:0 auto;padding:12px 16px 10px;display:flex;align-items:center;gap:10px}
+.bt{font-size:1.35rem;font-weight:700;color:var(--h);flex:1;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:14px;background:var(--card);color:var(--tx);box-shadow:var(--sh);flex:none}
+.bk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa7c2;flex:none}
+.dot.ok{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}.dot.err{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.18)}
+.view{display:none}.view.on{display:block;animation:vin .22s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:60;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--card);box-shadow:0 -6px 24px rgba(40,80,160,.12);border-radius:26px 26px 0 0}
+.tabs .in{display:flex;align-items:center;padding:8px 10px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border-radius:16px;padding:4px 0;color:var(--mu);font-size:.7rem;font-weight:600;position:relative}
+.tab .ic{display:grid;place-items:center;width:52px;height:30px;border-radius:15px;transition:background .15s}
+.tab svg,.qa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--pr)}.tab.on .ic{background:var(--chip)}
+.fab{flex:none;width:58px;height:58px;border-radius:50%;margin:-28px 6px 0;padding:0;background:var(--btn);color:var(--btnt);display:grid;place-items:center;box-shadow:0 8px 20px rgba(15,27,61,.35);border:4px solid var(--card)}
+.fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.bdg{position:absolute;top:-3px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:.68rem;font-style:normal;font-weight:700;display:grid;place-items:center;padding:0 5px}
+body.inform .tabs{display:none}body.inform .w{padding-bottom:24px}
+.savebar{position:sticky;bottom:0;background:var(--card);padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-top:12px;z-index:5}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:22px;background:var(--card);color:var(--tx);box-shadow:var(--sh);font-size:.8rem}
+.qa .qi{width:42px;height:42px;border-radius:14px;background:var(--chip);color:var(--pr);display:grid;place-items:center}
+.lnk{background:none;padding:4px 0;color:var(--pr);font-size:.85rem}
+.rr{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1.5px solid var(--bd);cursor:pointer}
+.rr:first-child{border-top:0;padding-top:4px}
+.rr .tb{width:54px;height:54px;flex:none}
+.rb{min-width:0;flex:1}.rb b,.rb span,.rb em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb span{color:var(--mu);font-size:.85rem}.rb em{color:var(--mu);font-size:.75rem;font-style:normal}
+.seg{display:flex;gap:6px;background:var(--in);padding:4px;border-radius:16px;margin-top:10px}
+.seg button{flex:1;background:transparent;color:var(--mu);padding:8px}
+.seg button.on{background:var(--card);color:var(--pr);box-shadow:0 2px 8px rgba(40,80,160,.14)}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);max-width:min(92vw,520px);background:#0f1b3d;color:#fff;padding:10px 16px;border-radius:16px;font-size:.88rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:250;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #toast{background:#25324f}}
+:root[data-theme="dark"] #toast{background:#25324f}
+:root[data-theme="dark"] .hn{color:#eef3ff}
+#ft{display:none}
+#pv{padding:0;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;margin:0 auto;border-radius:28px 28px 0 0;padding:18px 18px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;animation:sheet .25s ease-out;margin-bottom:0}
+.sheet:before{content:"";display:block;flex:none;width:40px;height:4px;border-radius:2px;background:var(--bd);margin:-6px auto 12px}
+@keyframes sheet{from{transform:translateY(40px);opacity:.6}}
 </style>
 </head>
 <body>
-<div class="w">
-<h1>ติดตามการแจ้งซ่อม Defect</h1>
-<p class="sub">บันทึกข้อบกพร่อง รูปถ่าย และสถานะการแก้ไข เพื่อเป็นหลักฐานและส่งออกเป็นตาราง PDF</p>
-
+<header class="bar"><div class="bi">
+ <button class="bk" id="bk" aria-label="กลับ" style="display:none"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="bt" id="bt">หน้าหลัก</div>
+ <span class="dot" id="dot" title="สถานะการเชื่อมต่อ"></span>
+</div></header>
+<main class="w" id="main">
+<section class="view on" id="v-home" data-t="หน้าหลัก">
 <div class="hero">
  <svg class="spk" style="left:14%;top:96px" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
  <svg class="spk" style="right:12%;top:150px;width:26px;height:26px;animation-delay:.9s" viewBox="0 0 24 24"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
@@ -121,7 +171,17 @@ button:disabled{opacity:.45;cursor:default}
  </div>
  <div class="stats"><div class="stt"><span>รายการทั้งหมด</span><b id="st1">0</b></div><div class="stt"><span>รูปรอ label</span><b id="st2">0</b></div></div>
 </div>
-
+ <div class="qa">
+  <button id="qa1"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>อัปโหลดรูป</button>
+  <button id="qa2"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>เพิ่มรายการ</button>
+  <button id="qa3"><span class="qi"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>ส่งออก PDF</button>
+ </div>
+ <div class="card">
+  <div class="row" style="margin-top:0"><b>รายการล่าสุด</b><span class="sp"></span><button class="lnk" id="qall">ดูทั้งหมด →</button></div>
+  <div id="recent" style="margin-top:8px"></div>
+ </div>
+</section>
+<section class="view" id="v-photos" data-t="คลังรูป">
 <div class="card c-lil">
  <div class="row" style="margin-top:0"><b>คลังรูป · อัปโหลดไว้ก่อน แล้วค่อย label (<span id="icnt">0</span>)</b><span class="sp"></span>
   <input type="file" id="ifile" accept="image/*" multiple style="display:none"><button class="p" id="iup">+ อัปโหลดรูปหลายรูป</button></div>
@@ -129,7 +189,8 @@ button:disabled{opacity:.45;cursor:default}
  <div class="th" id="ith"></div>
  <div class="row"><button id="inext">label ทีละรูป (รูปถัดไป)</button><button id="iall">เลือกทั้งหมด / ล้างที่เลือก</button><span class="sp"></span><button id="idel">ลบที่เลือก</button><button class="p" id="iuse">ใส่รูปที่เลือกในฟอร์ม (0)</button></div>
 </div>
-
+</section>
+<section class="view" id="v-form" data-t="เพิ่มรายการ">
 <div class="card c-yel" id="formcard">
  <b id="ft">เพิ่มรายการแจ้งซ่อม</b>
  <label>ชื่อเรื่อง *</label><input id="loc" placeholder="เช่น ท่อน้ำรั่วใต้อ่างล้างหน้า ห้องน้ำชั้น 2">
@@ -138,9 +199,10 @@ button:disabled{opacity:.45;cursor:default}
  <label>รูปภาพ (เลือกได้หลายรูป) · แตะที่รูปเพื่อวาดกรอบสี่เหลี่ยมวงจุด defect</label>
  <input type="file" id="file" accept="image/*" multiple>
  <div class="th" id="th"></div>
- <div class="row"><button class="p" id="save">บันทึกรายการ</button><button id="cancel" style="display:none">ยกเลิกการแก้ไข</button></div>
+ <div class="row savebar"><button class="p" id="save">บันทึกรายการ</button><button id="cancel" style="display:none">ยกเลิกการแก้ไข</button></div>
 </div>
-
+</section>
+<section class="view" id="v-list" data-t="รายการทั้งหมด">
 <div class="card c-per">
  <div class="row" style="margin-top:0">
   <b>รายการทั้งหมด (<span id="cnt">0</span>)</b><span class="sp"></span>
@@ -149,7 +211,26 @@ button:disabled{opacity:.45;cursor:default}
  <div id="list"></div>
  <div class="msg" id="msg">กำลังเชื่อมต่อฐานข้อมูล...</div>
 </div>
+</section>
+<section class="view" id="v-more" data-t="เพิ่มเติม">
+ <div class="card"><b>ธีมสี</b>
+  <div class="seg"><button data-th="auto">อัตโนมัติ</button><button data-th="light">สว่าง</button><button data-th="dark">มืด</button></div></div>
+ <div class="card"><b>บัญชี</b><div class="msg">เข้าใช้งานด้วยรหัสผ่านทีมที่ตั้งไว้ใน Supabase</div>
+  <div class="row"><button id="out">ออกจากระบบ</button></div></div>
+</section>
+<div id="logp" style="margin:18px 0 0;background:#1c1b33;color:#f4f1ff;border-radius:20px;padding:8px 14px">
+ <div class="row" style="margin:0"><b style="font-size:13px">Log</b><span class="sp"></span><button id="lgcp">คัดลอก</button><button id="lgcl">ล้าง</button><button id="lgtg">ขยาย</button></div>
+ <pre id="logbox" style="display:none;margin:6px 0 0;height:130px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:11px;line-height:1.4;background:#12122a;color:#e9e5ff;border:1px solid #3a3a63;border-radius:12px;padding:8px"></pre>
 </div>
+</main>
+<nav class="tabs"><div class="in">
+ <button class="tab on" data-go="home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span>หน้าหลัก</button>
+ <button class="tab" data-go="photos"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></span>คลังรูป<i class="bdg" id="tbp" style="display:none">0</i></button>
+ <button class="fab" id="fab" aria-label="เพิ่มรายการ"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button class="tab" data-go="list"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg></span>รายการ</button>
+ <button class="tab" data-go="more"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>เพิ่มเติม</button>
+</div></nav>
+<div id="toast"></div>
 
 <div id="ed"><div class="card c-lil" style="max-width:960px;margin:0 auto;padding:16px">
  <div class="msg" style="margin:0 0 8px">ลากบนรูปเพื่อวาดกรอบสี่เหลี่ยมรอบจุดที่เสียหาย · วาดได้หลายกรอบ · แตะ × ที่มุมกรอบเพื่อลบ</div>
@@ -157,15 +238,11 @@ button:disabled{opacity:.45;cursor:default}
  <div class="row"><button id="edu">ย้อนกลับ</button><button id="edc">ล้างทั้งหมด</button><span class="sp"></span><button id="edx">ยกเลิก</button><button class="p" id="edok">เสร็จสิ้น</button></div>
 </div></div>
 
-<div id="pv"><div class="card c-per" style="max-width:760px;margin:0 auto;padding:18px;display:flex;flex-direction:column;max-height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))">
+<div id="pv"><div class="card sheet">
  <div id="pvb" style="overflow-y:auto;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch"></div>
  <div class="row" style="flex:none"><button id="pvx">ปิด</button><span class="sp"></span><button class="p" id="pve">แก้ไขรายการนี้</button></div>
 </div></div>
 
-<div id="logp" style="width:calc(100% - 32px);max-width:928px;margin:0 auto 20px;background:#1c1b33;color:#f4f1ff;border-radius:20px;padding:8px 14px">
- <div class="row" style="margin:0"><b style="font-size:13px">Log</b><span class="sp"></span><button id="lgcp">คัดลอก</button><button id="lgcl">ล้าง</button><button id="lgtg">ขยาย</button></div>
- <pre id="logbox" style="display:none;margin:6px 0 0;height:130px;overflow:auto;white-space:pre-wrap;word-break:break-all;font-size:11px;line-height:1.4;background:#12122a;color:#e9e5ff;border:1px solid #3a3a63;border-radius:12px;padding:8px"></pre>
-</div>
 <div id="lg" style="display:none;position:fixed;inset:0;z-index:100;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:16px">
  <div class="card c-lil" style="max-width:360px;width:100%"><b>ติดตามการแจ้งซ่อม Defect</b>
   <label>รหัสผ่านของทีม</label><input id="lgp" type="password" autocomplete="current-password">
@@ -176,7 +253,8 @@ button:disabled{opacity:.45;cursor:default}
 window.APP_CONFIG={
  URL:"https://aolmsbwuccxkzdmgztmu.supabase.co",   // Project URL
  KEY:"sb_publishable_KYKb5YGk3tQpDELXEs0dhA_C6H6HrNV",               // Publishable key (sb_publishable_...) หรือ anon key; ห้ามใช้ Secret key
- EMAIL:"2parn.narin@gmail.com"                  // อีเมลบัญชีกลางของทีม; ถ้าไม่ต้องการรหัสผ่านให้ใส่ ""
+ EMAIL:"2parn.narin@gmail.com",                 // อีเมลบัญชีกลางของทีม; ถ้าไม่ต้องการรหัสผ่านให้ใส่ ""
+ PDF_TITLE:"Defect List – Pond's House"       // หัวเรื่องของ PDF (แก้ชื่อบ้านตรงนี้ได้)
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
@@ -205,12 +283,47 @@ async function upl(blob){const id=(crypto.randomUUID?crypto.randomUUID():Date.no
  const {error}=await sb.storage.from("photos").upload(id,blob,{contentType:"image/jpeg"});if(error){log("ERR upload photo: "+fe(error));throw error}log("upload photo ok ("+Math.round(blob.size/1024)+" KB)");return id}
 async function loadAll(){
  const [a,b]=await Promise.all([sb.from("defects").select("*").order("ts"),sb.from("inbox").select("*").order("ts")]);
- if(a.error||b.error){log("ERR load: defects="+fe(a.error)+" ; inbox="+fe(b.error));setMsg("โหลดข้อมูลไม่สำเร็จ: "+(a.error||b.error).message);return}
+ if(a.error||b.error){dot("err");log("ERR load: defects="+fe(a.error)+" ; inbox="+fe(b.error));setMsg("โหลดข้อมูลไม่สำเร็จ: "+(a.error||b.error).message);return}
  const g=JSON.stringify([a.data,b.data]);if(g===sig)return;sig=g;
- log("โหลดข้อมูล: defects "+a.data.length+" รายการ, inbox "+b.data.length+" รูป");items=a.data.map(rowOut);inbox=b.data.filter(x=>x.pic&&x.pic.id);
+ dot("ok");log("โหลดข้อมูล: defects "+a.data.length+" รายการ, inbox "+b.data.length+" รูป");items=a.data.map(rowOut);inbox=b.data.filter(x=>x.pic&&x.pic.id);
  sel=new Set([...sel].filter(id=>inbox.some(x=>x.id===id)));
  render();drawInbox();setMsg("เชื่อมต่อแล้ว · ข้อมูลอัปเดตอัตโนมัติ")}
 const $=id=>document.getElementById(id);
+let toastT=0;
+function toast(t){const e=$("toast");if(!e||/^(เชื่อมต่อแล้ว|กำลังโหลดข้อมูล)/.test(String(t)))return;e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),3200)}
+const dot=c=>{const d=$("dot");if(d)d.className="dot "+c};
+const VIEWS=["home","photos","form","list","more"];let lastView="home";
+function show(n){if(!VIEWS.includes(n))n="home";
+ VIEWS.forEach(v=>$("v-"+v).classList.toggle("on",v===n));
+ document.querySelectorAll(".tab[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===n));
+ document.body.classList.toggle("inform",n==="form");
+ $("bk").style.display=n==="form"?"":"none";
+ $("bt").textContent=n==="form"?$("ft").textContent:$("v-"+n).dataset.t;
+ if(n!=="form")lastView=n;
+ window.scrollTo(0,0)}
+const hv=()=>location.hash.replace(/^#!?/,"");
+function go(n){if(location.hash==="#!"+n)show(n);else location.hash="!"+n}
+window.addEventListener("hashchange",()=>show(hv()));
+document.querySelectorAll(".tab[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("fab").onclick=()=>go("form");
+$("bk").onclick=()=>go(lastView);
+$("qa1").onclick=()=>{go("photos");$("iup").click()};
+$("qa2").onclick=()=>go("form");
+$("qa3").onclick=()=>$("exp").click();
+$("qall").onclick=()=>go("list");
+function recent(){const R=$("recent");if(!R)return;R.innerHTML="";
+ if(!items.length){R.innerHTML='<div class="msg" style="margin:0">ยังไม่มีรายการ กดปุ่ม + เพื่อเพิ่มรายการแรก</div>';return}
+ items.map((x,i)=>({x,n:i+1})).slice(-3).reverse().forEach(({x,n})=>{
+  const r=document.createElement("div");r.className="rr";
+  const t=document.createElement("div");t.className="tb";if(x.pics[0])t.append(pw(x.pics[0]));
+  const b=document.createElement("div");b.className="rb";b.innerHTML="<b></b><span></span><em></em>";
+  b.children[0].textContent="#"+n+" "+(x.loc||"");b.children[1].textContent=x.desc||"";b.children[2].textContent="บันทึกเมื่อ "+fmt(x.date);
+  r.append(t,b);r.onclick=()=>openPv(x,n);R.append(r)})}
+function theme(m){const r=document.documentElement;if(m==="light"||m==="dark")r.setAttribute("data-theme",m);else r.removeAttribute("data-theme");
+ try{localStorage.setItem("theme",m)}catch(e){}document.querySelectorAll("[data-th]").forEach(b=>b.classList.toggle("on",b.dataset.th===m))}
+document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>theme(b.dataset.th));
+{let m="auto";try{m=localStorage.getItem("theme")||"auto"}catch(e){}theme(m)}
+$("out").onclick=async()=>{if(sb&&CFG.EMAIL){try{await sb.auth.signOut()}catch(e){}location.reload()}else toast("โหมดนี้ไม่ใช้รหัสผ่าน")};
 let masUntil=0,masT=0,greeted=false;
 function mas(mood,text,ms){const m=$("mas");if(!m)return;m.setAttribute("class","mood-"+mood);
  if(text!==undefined){const b=$("bub");b.textContent=text;b.style.animation="none";void b.offsetWidth;b.style.animation=""}
@@ -227,10 +340,10 @@ function masFor(t){t=String(t);
  if(/ไม่สำเร็จ|ไม่ได้|ไม่ถูกต้อง/.test(t))mas("sad","อุ๊ย มีปัญหานิดหน่อย ดู log ด้านล่างนะ",7000);
  else if(/^(บันทึกแล้ว|อัปโหลดเสร็จ|ลบ.*แล้ว|ส่งออกไฟล์ PDF แล้ว)/.test(t))mas("cheer",/^บันทึก/.test(t)?"บันทึกแล้ว เก่งมาก!":/^อัปโหลด/.test(t)?"อัปโหลดเสร็จแล้ว!":/^ลบ/.test(t)?"ลบเรียบร้อย":"ส่งออก PDF เรียบร้อย!",3500);
  else if(/^กำลัง/.test(t))mas("busy",t,0)}
-function stats(){const a=$("st1"),b=$("st2");if(a)a.textContent=items.length;if(b)b.textContent=inbox.filter(x=>!pics.some(p=>p.id===x.pic.id)).length}
+function stats(){const a=$("st1"),b=$("st2"),n=inbox.filter(x=>!pics.some(p=>p.id===x.pic.id)).length;if(a)a.textContent=items.length;if(b)b.textContent=n;const t=$("tbp");if(t){t.textContent=n;t.style.display=n?"":"none"}}
 {const L=["สู้ๆ นะ! เก็บ defect ให้ครบทุกจุดเลย","ถ่ายรูปให้ชัดๆ แล้ววาดกรอบวงจุดที่เสียหายนะ","อย่าลืมกดบันทึกด้วยนะ","วันนี้ตรวจไปกี่จุดแล้วนะ?","เจอ defect เพิ่ม? ส่งรูปมาไว้ในคลังได้เลย"];
  $("mas").addEventListener("click",()=>{const m=$("mas");m.classList.remove("hop");void m.getBoundingClientRect();m.classList.add("hop");mas("cheer",L[Math.floor(Math.random()*L.length)],3500)})}
-const setMsg=t=>{$("msg").textContent=t;log("msg: "+t);masFor(t)};
+const setMsg=t=>{$("msg").textContent=t;log("msg: "+t);masFor(t);toast(t)};
 const today=()=>new Date().toISOString().slice(0,10);
 const fmt=d=>{if(!d)return"";const [y,m,dd]=d.split("-");return dd+"/"+m+"/"+(+y+543)};
 function esc(s){const e=document.createElement("div");e.textContent=s;return e.innerHTML}
@@ -273,7 +386,7 @@ function closeEd(){$("ed").style.display="none";document.body.style.overflow="";
  $("edok").onclick=()=>{if(edIdx<0)return;const rd=v=>Math.round(v*10000)/10000;
   pics[edIdx]={...pics[edIdx],r:edR.map(r=>({x:rd(r.x),y:rd(r.y),w:rd(r.w),h:rd(r.h)}))};closeEd();drawPics()};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ed").style.display==="block")closeEd()})})();
-const setI=t=>{$("imsg").textContent=t;log("inbox: "+t);masFor(t)};
+const setI=t=>{$("imsg").textContent=t;log("inbox: "+t);masFor(t);toast(t)};
 function avail(){return inbox.filter(x=>!pics.some(p=>p.id===x.pic.id))}
 function drawInbox(){
  $("icnt").textContent=inbox.length;stats();
@@ -290,7 +403,7 @@ function drawInbox(){
 function toForm(list){
  let n=0;list.forEach(x=>{if(!pics.some(p=>p.id===x.pic.id)){pics.push({id:x.pic.id,w:x.pic.w,h:x.pic.h});n++}});
  sel.clear();drawPics();
- if(n){setMsg("ใส่รูป "+n+" รูปในฟอร์มแล้ว กรอกรายละเอียดแล้วกดบันทึก รูปจะถูกเอาออกจากคลังอัตโนมัติ");$("formcard").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{try{$("loc").focus({preventScroll:true})}catch(e){}},400)}}
+ if(n){setMsg("ใส่รูป "+n+" รูปในฟอร์มแล้ว กรอกรายละเอียดแล้วกดบันทึก รูปจะถูกเอาออกจากคลังอัตโนมัติ");go("form");setTimeout(()=>{try{$("loc").focus({preventScroll:true})}catch(e){}},350)}}
 $("iup").onclick=()=>{if(!sb){setI("ยังไม่ได้เชื่อมต่อ Supabase");return}$("ifile").click()};
 $("ifile").addEventListener("change",async e=>{
  const fs=[...e.target.files];e.target.value="";
@@ -315,7 +428,7 @@ $("idel").onclick=async()=>{const b=$("idel");
  catch(err){setI("ลบไม่สำเร็จ: "+(err&&err.message||err))}
  drawInbox()};
 function reset(){editId=null;pics=[];["loc","desc","note"].forEach(i=>$(i).value="");$("ft").textContent="เพิ่มรายการแจ้งซ่อม";$("cancel").style.display="none";drawPics()}
-$("cancel").onclick=()=>{const id=editId;reset();if(id)toItem(id)};
+$("cancel").onclick=()=>{const id=editId;reset();go("list");if(id)setTimeout(()=>toItem(id),80)};
 $("save").onclick=async()=>{
  if(!sb){setMsg("ยังไม่ได้เชื่อมต่อฐานข้อมูล");return}
  const loc=$("loc").value.trim(),desc=$("desc").value.trim();
@@ -324,11 +437,11 @@ $("save").onclick=async()=>{
  const usedIn=inbox.filter(x=>pics.some(p=>p.id===x.pic.id));
 const wasEdit=editId;
  $("save").disabled=true;
- try{if(editId)await upd("defects",editId,o);else await ins("defects",{...o,date:today(),ts:Date.now()});reset();let left=inbox.length-usedIn.length;try{for(const x of usedIn)await del("inbox",x.id)}catch(e){}await loadAll();if(wasEdit)toItem(wasEdit);setMsg("บันทึกแล้ว"+(left>0?" · เหลือรูปในคลัง "+left+" รูป กด \"label ทีละรูป\" เพื่อทำรายการต่อ":""))}
+ try{if(editId)await upd("defects",editId,o);else await ins("defects",{...o,date:today(),ts:Date.now()});reset();let left=inbox.length-usedIn.length;try{for(const x of usedIn)await del("inbox",x.id)}catch(e){}await loadAll();if(wasEdit){go("list");setTimeout(()=>toItem(wasEdit),80)}else go(left>0?"photos":"list");setMsg("บันทึกแล้ว"+(left>0?" · เหลือรูปในคลัง "+left+" รูป กด \"label ทีละรูป\" เพื่อทำรายการต่อ":""))}
  catch(err){setMsg("บันทึกไม่สำเร็จ: "+(err&&err.message||err))}
  setBusy()};
 
-function startEdit(x,n){mas("happy","กำลังแก้รายการ #"+n+" อยู่นะ",6000);editId=x.id;pics=[...x.pics];$("loc").value=x.loc||"";$("desc").value=x.desc||"";$("note").value=x.note||"";$("ft").textContent="แก้ไขรายการ #"+n;$("cancel").style.display="";drawPics();$("formcard").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{try{$("loc").focus({preventScroll:true})}catch(e){}},500)}
+function startEdit(x,n){mas("happy","กำลังแก้รายการ #"+n+" อยู่นะ",6000);editId=x.id;pics=[...x.pics];$("loc").value=x.loc||"";$("desc").value=x.desc||"";$("note").value=x.note||"";$("ft").textContent="แก้ไขรายการ #"+n;$("cancel").style.display="";drawPics();go("form");setTimeout(()=>{try{$("loc").focus({preventScroll:true})}catch(e){}},350)}
 function toItem(id){const el=document.querySelector('.it[data-id="'+id+'"]');if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
 let pvItem=null,pvN=0;
 function openPv(x,n){pvItem=x;pvN=n;
@@ -340,14 +453,14 @@ function openPv(x,n){pvItem=x;pvN=n;
  x.pics.forEach(p=>{const a=(p.w||1)/(p.h||1),d=document.createElement("div");d.className="pb";d.style.cssText="aspect-ratio:"+a+";width:min(100%,calc(72vh*"+a+"))";
   const im=document.createElement("img");im.src=src(p);d.append(im);
   (p.r||[]).forEach(r=>{const q=document.createElement("div");q.className="rc";q.style.cssText="left:"+r.x*100+"%;top:"+r.y*100+"%;width:"+r.w*100+"%;height:"+r.h*100+"%";d.append(q)});P.append(d)});
- $("pv").style.display="block";document.body.style.overflow="hidden";$("pv").scrollTop=0;$("pvb").scrollTop=0}
+ $("pv").style.display="flex";document.body.style.overflow="hidden";$("pvb").scrollTop=0}
 function closePv(){$("pv").style.display="none";if($("ed").style.display!=="block")document.body.style.overflow="";pvItem=null}
 $("pvx").onclick=closePv;
 $("pve").onclick=()=>{const x=pvItem,n=pvN;closePv();if(x)startEdit(x,n)};
 $("pv").addEventListener("click",e=>{if(e.target===$("pv"))closePv()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("pv").style.display==="block")closePv()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("pv").style.display==="flex")closePv()});
 function render(){
- $("cnt").textContent=items.length;stats();masIdle();
+ $("cnt").textContent=items.length;stats();masIdle();recent();
  const L=$("list");L.innerHTML="";
  if(!items.length){L.innerHTML='<div class="msg">ยังไม่มีรายการ</div>';return}
  items.forEach((x,ix)=>{const n=ix+1,d=document.createElement("div");d.className="it";d.dataset.id=x.id;
@@ -371,7 +484,7 @@ $("lgb").onclick=async()=>{if(!sb)return;$("lgb").disabled=true;$("lge").textCon
  $("lgb").disabled=false;
  if(error){log("ERR login: "+fe(error));$("lge").textContent="รหัสผ่านไม่ถูกต้อง หรือเชื่อมต่อไม่ได้ ("+(error.message||"")+")";return}
  log("login สำเร็จ");
- $("lg").style.display="none";document.body.append($("logp"));$("lgp").value="";start()};
+ $("lg").style.display="none";$("main").append($("logp"));$("lgp").value="";start()};
 async function start(){
  setBusy();drawInbox();setMsg("กำลังโหลดข้อมูล...");await loadAll();
  try{sb.channel("rt").on("postgres_changes",{event:"*",schema:"public",table:"defects"},()=>loadAll()).on("postgres_changes",{event:"*",schema:"public",table:"inbox"},()=>loadAll()).subscribe((st,er)=>log("realtime: "+st+(er?" "+fe(er):"")))}catch(e){log("ERR realtime: "+fe(e))}
@@ -399,7 +512,7 @@ async function exportDoc(){
  const dots=(()=>{let c="";for(let r=0;r<4;r++)for(let k=0;k<5;k++)c+=`<circle cx="${4+k*16}" cy="${4+r*16}" r="2.4" fill="#cfd6e4"/>`;return `<svg style="position:absolute;right:30px;bottom:30px" width="70" height="54" viewBox="0 0 70 54">${c}</svg>`})();
  const deco=`<svg style="position:absolute;right:0;top:0" width="340" height="150" viewBox="0 0 340 150"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe7f5"/><stop offset="1" stop-color="#7d93b8"/></linearGradient></defs><path d="M340 0H60C110 22 150 62 225 78C275 88 315 74 340 60Z" fill="#eef2fa"/><path d="M340 0H200C228 24 270 46 340 56Z" fill="url(#ga)"/></svg>
  <svg style="position:absolute;left:0;bottom:0" width="270" height="120" viewBox="0 0 270 120"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb0cc"/><stop offset="1" stop-color="#e4eaf6"/></linearGradient></defs><path d="M0 120V28C40 28 95 48 135 90C150 105 168 115 190 120Z" fill="#eef2fa"/><path d="M0 120V66C32 64 62 82 88 104L104 120Z" fill="url(#gb)"/></svg>`;
- const topBlock=`<div style="${F}position:absolute;left:${SX}px;top:40px;font-size:22px;font-weight:700;color:${NAVY};line-height:1.3;white-space:nowrap">ตารางรายการ Defect บ้านพี่ปอนด์<span style="font-size:15px;font-weight:500;color:#475569;margin-left:12px">ทั้งหมด ${items.length} รายการ</span></div>`;
+ const topBlock=`<div style="${F}position:absolute;left:${SX}px;top:40px;font-size:22px;font-weight:700;color:${NAVY};line-height:1.3;white-space:nowrap">${esc(CFG.PDF_TITLE||"Defect List")}<span style="font-size:15px;font-weight:500;color:#475569;margin-left:12px">${items.length} ${items.length===1?"item":"items"} in total</span></div>`;
  const td='border-bottom:1px solid #dfe4ee;border-right:1px solid #e6eaf2;padding:13px 14px;vertical-align:top;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.5;';
  const colg='<colgroup>'+COLS.map(w=>`<col style="width:${w}px">`).join("")+'</colgroup>';
  const head='<tr>'+HD.map((h,i)=>`<th style="${F}background:${NAVY};color:#fff;padding:14px;font-size:15px;font-weight:700;text-align:${i===0?"center":"left"};border-right:1px solid rgba(255,255,255,.2)">${h}</th>`).join("")+'</tr>';
@@ -447,7 +560,7 @@ async function exportDoc(){
  finally{off.remove();$("exp").disabled=false}
 }
 $("exp").onclick=exportDoc;
-drawInbox();
+show(hv()||"home");drawInbox();
 init();
 </script>
 </body>
